@@ -1,0 +1,17 @@
+[package]
+name = "neuzot-polkit"
+version = "0.1.0"
+edition = "2024"
+description = "Neuzot 0S native PolicyKit Authentication Agent (Zero GTK/Qt) with built-in TUI prompt"
+
+[dependencies]
+crossterm = "0.28"
+libc = "0.2"
+tokio = { version = "1", features = ["io-util", "macros", "process", "rt-multi-thread", "signal", "sync"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
